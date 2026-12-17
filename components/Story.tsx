@@ -8,12 +8,12 @@ import { renderShareCard } from "@/lib/shareCard";
 import { Logo } from "./Logo";
 import type { Wrapped } from "@/lib/stats";
 import {
-  BestWorstCard, CardProps, FeesCard, Intro, LeverageCard, MarketCard, RhythmCard, StreakCard, TraderCard, VolumeCard, WinRateCard,
+  BestWorstCard, CardProps, FeesCard, Intro, LeverageCard, LifetimePnlCard, MarketCard, RhythmCard, StreakCard, TraderCard, VolumeCard, WinRateCard,
 } from "./cards";
 
 const DURATION = 7000;
 const CARDS: React.ComponentType<CardProps>[] = [
-  Intro, VolumeCard, FeesCard, MarketCard, WinRateCard, BestWorstCard, LeverageCard, RhythmCard, StreakCard, TraderCard,
+  Intro, VolumeCard, FeesCard, MarketCard, WinRateCard, BestWorstCard, LeverageCard, RhythmCard, StreakCard, LifetimePnlCard, TraderCard,
 ];
 
 type Share = { url: string; blob: Blob };

@@ -160,6 +160,16 @@ export async function renderShareCard(d: Wrapped, network = d.network): Promise<
   ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.fillRect(L, gy + ch - 8, W, 2);
   rule(y);
 
+  // lifetime PnL (all time), full-width row
+  const pnlColor = d.lifetimePnl < 0 ? "#7d1d1d" : ink;
+  engrave("LIFETIME PNL", L + 14, y + 42, `500 24px ${mono}`);
+  const pp = fit(ctx, signed(d.lifetimePnl), display, 600, 440, 66);
+  engrave(signed(d.lifetimePnl), L + 14, y + 42 + pp * 0.95 + 6, `600 ${pp}px ${display}`, "left", pnlColor);
+  engrave(`REALISED ${signed(d.realisedPnl)}`.toUpperCase(), R - 14, y + 62, `500 24px ${mono}`, "right");
+  engrave(`OPEN ${signed(d.unrealisedPnl)}`.toUpperCase(), R - 14, y + 98, `500 24px ${mono}`, "right");
+  y += 128;
+  rule(y);
+
   // monthly bars
   engrave("YOUR YEAR BY MONTH", L, y + 52, `500 26px ${mono}`);
   const base = 1668, top = y + 90, max = Math.max(...d.monthlyVolume, 1);

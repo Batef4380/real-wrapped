@@ -33,6 +33,9 @@ export type Wrapped = {
   longestHoldMs: number | null;
   avgHoldMs: number | null;
   traderType: TraderType;
+  realisedPnl: number; // all-time, not limited to the year
+  unrealisedPnl: number;
+  lifetimePnl: number;
   peers: Peers | null;
   truncated: boolean; // account too active to read in full, figures are partial
 };
@@ -154,6 +157,9 @@ export function computeWrapped(input: {
     longestHoldMs: holds.length ? Math.max(...holds) : null,
     avgHoldMs,
     traderType,
+    realisedPnl: n(account.realised_pnl),
+    unrealisedPnl: n(account.unrealised_pnl),
+    lifetimePnl: n(account.realised_pnl) + n(account.unrealised_pnl),
     peers: null,
     truncated: input.truncated ?? false,
   };

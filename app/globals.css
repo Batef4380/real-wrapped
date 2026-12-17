@@ -8,6 +8,7 @@
   --dim: #8a8a96;
   --accent: #7cf5c8; /* placeholder, swap for REAL brand colour */
   --accent-soft: #2a6b57;
+  --loss: #ff8f8f;
 }
 
 body {

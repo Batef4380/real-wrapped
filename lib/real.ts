@@ -21,6 +21,8 @@ export type Account = {
   address: string | null;
   created_at_ms: number;
   registered_at_ms: number | null;
+  realised_pnl: string; // all-time, after fees and funding
+  unrealised_pnl: string;
   fees: { maker: { rate: string }; taker: { rate: string } }[];
 };
 

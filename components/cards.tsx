@@ -25,7 +25,7 @@ function CountUp({ to, fmt }: Count) {
   return <>{fmt(v)}</>;
 }
 
-function Frame({ visual, big, label, lines }: { visual: React.ReactNode; big: string | Count; label: string; lines: (Line | null)[] }) {
+function Frame({ visual, big, label, lines, loss = false }: { visual: React.ReactNode; big: string | Count; label: string; lines: (Line | null)[]; loss?: boolean }) {
   const finalText = typeof big === "string" ? big : big.fmt(big.to);
   const size = finalText.length > 8 ? "text-4xl" : finalText.length > 6 ? "text-5xl" : "text-6xl";
   const shown = lines.filter((l): l is Line => l !== null);
@@ -45,7 +45,7 @@ function Frame({ visual, big, label, lines }: { visual: React.ReactNode; big: st
           {typeof big === "string" ? big : <CountUp {...big} />}
         </motion.div>
         <motion.div initial={{ opacity: 0, letterSpacing: "0.3em" }} animate={{ opacity: 1, letterSpacing: "0.02em" }}
-          transition={{ delay: 0.5, duration: 0.8 }} className="mt-2 text-lg text-[var(--accent)]">
+          transition={{ delay: 0.5, duration: 0.8 }} className={`mt-2 text-lg ${loss ? "text-[var(--loss)]" : "text-[var(--accent)]"}`}>
           {label}
         </motion.div>
         <div className="mt-8 space-y-1 text-sm">
@@ -368,6 +368,25 @@ export function StreakCard({ d }: CardProps) {
         d.longestHoldMs !== null ? `Longest position held: ${duration(d.longestHoldMs)}` : "No closed positions yet",
         d.avgHoldMs !== null ? `Average hold: ${duration(d.avgHoldMs)}` : null,
       ]}
+    />
+  );
+}
+
+export function LifetimePnlCard({ d }: CardProps) {
+  const total = d.lifetimePnl;
+  return (
+    <Frame
+      loss={total < 0}
+      visual={
+        <Bars signedMode items={[
+          { label: "Realised", value: d.realisedPnl, text: signed(d.realisedPnl) },
+          { label: "Open", value: d.unrealisedPnl, text: signed(d.unrealisedPnl) },
+          { label: "Total", value: total, text: signed(total) },
+        ]} />
+      }
+      big={{ to: total, fmt: signed }}
+      label="Lifetime PnL"
+      lines={["All time since you joined, after fees and funding", `Realised ${signed(d.realisedPnl)} · Open ${signed(d.unrealisedPnl)}`]}
     />
   );
 }
