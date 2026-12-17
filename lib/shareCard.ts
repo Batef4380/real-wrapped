@@ -1,5 +1,5 @@
 import { LOGO_BOX, LOGO_PATH } from "./logo";
-import { BLURB, shortAddr, signed, usd, volumePeerLine } from "./format";
+import { BLURB, ordinal, shortAddr, signed, usd, volumePeerLine } from "./format";
 import type { Wrapped } from "./stats";
 
 export const SHARE_W = 1080;
@@ -129,7 +129,7 @@ export async function renderShareCard(d: Wrapped, network = d.network): Promise<
   ctx.beginPath(); ctx.roundRect(L, y, W, plateH, 22); ctx.fill();
   ctx.textAlign = "center";
   ctx.font = `700 34px ${mono}`; ctx.fillStyle = "#f4f4f6";
-  ctx.fillText(`#${d.joinRank} OF ${d.totalAccounts} ON REAL`, 540, y + (peer ? 54 : 57));
+  ctx.fillText(`${ordinal(d.joinRank)} OF ${d.totalAccounts} TO JOIN REAL`.toUpperCase(), 540, y + (peer ? 54 : 57));
   if (peer) {
     const t = peer.toUpperCase();
     const px2 = fit(ctx, t, mono, 600, W - 40, 28);

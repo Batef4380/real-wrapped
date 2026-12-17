@@ -5,7 +5,7 @@ import {
 } from "framer-motion";
 import { useEffect, useState } from "react";
 import {
-  MONTHS, WEEKDAYS, activePeerLine, BLURB, duration, signed, usd, volumePeerLine, winRatePeerLine,
+  MONTHS, WEEKDAYS, activePeerLine, BLURB, duration, ordinal, signed, usd, volumePeerLine, winRatePeerLine,
 } from "@/lib/format";
 import { LOGO_PATH, LOGO_VIEWBOX } from "@/lib/logo";
 import type { Wrapped } from "@/lib/stats";
@@ -104,10 +104,11 @@ export function Intro({ d }: CardProps) {
     <Frame
       visual={<Spiral count={d.activeDays} />}
       big={String(d.year)}
-      label={`#${d.joinRank} on REAL${d.network === "testnet" ? " testnet" : ""}`}
+      label={`${ordinal(d.joinRank)} to join REAL${d.network === "testnet" ? " testnet" : ""}`}
       lines={[
         `With us since ${since}`,
         `Active on ${d.activeDays} ${d.activeDays === 1 ? "day" : "days"}`,
+        `Member #${d.joinRank} of ${d.totalAccounts}`,
         peer(activePeerLine(d)),
         d.truncated ? "Very active account: figures are partial" : null,
       ]}

@@ -18,6 +18,12 @@ export function duration(ms: number) {
   return `${(m / 1440).toFixed(1)} days`;
 }
 
+export function ordinal(n: number) {
+  const r = n % 100;
+  if (r >= 11 && r <= 13) return `${n}th`;
+  return `${n}${["th", "st", "nd", "rd"][n % 10 > 3 ? 0 : n % 10]}`;
+}
+
 export const shortAddr = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 export const BLURB: Record<TraderType, string> = {

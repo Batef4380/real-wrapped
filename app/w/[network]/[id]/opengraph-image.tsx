@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { LOGO_PATH, LOGO_VIEWBOX } from "@/lib/logo";
-import { shortAddr, signed, usd, volumePeerLine } from "@/lib/format";
+import { ordinal, shortAddr, signed, usd, volumePeerLine } from "@/lib/format";
 import { Network, isRealAddress } from "@/lib/real";
 import type { Wrapped } from "@/lib/stats";
 import { buildWrapped } from "@/lib/wrapped";
@@ -55,7 +55,7 @@ function Plate({ d }: { d: Wrapped | null }) {
           {d ? (
             <div style={{ display: "flex", flexDirection: "column", width: 580 }}>
               <div style={{ display: "flex", flexDirection: "column", background: "rgba(8,8,11,.92)", color: "#f4f4f6", borderRadius: 20, padding: "16px 22px", marginBottom: 18 }}>
-                <div style={{ fontSize: 30, fontWeight: 600 }}>{`#${d.joinRank} OF ${d.totalAccounts} ON REAL`}</div>
+                <div style={{ fontSize: 30, fontWeight: 600 }}>{`${ordinal(d.joinRank)} OF ${d.totalAccounts} TO JOIN REAL`.toUpperCase()}</div>
                 {peer ? <div style={{ fontSize: 22, color: "#7cf5c8", marginTop: 4 }}>{peer.toUpperCase()}</div> : null}
               </div>
               <div style={{ display: "flex" }}>
