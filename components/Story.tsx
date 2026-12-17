@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { signed, usd } from "@/lib/format";
 import { renderShareCard } from "@/lib/shareCard";
@@ -175,6 +176,13 @@ export function Story({ data }: { data: Wrapped }) {
           </>
         )}
       </div>
+
+      <Link
+        href="/"
+        className="rounded-md border border-[var(--line)] px-4 py-2 text-sm text-[var(--accent)] transition-colors hover:border-[var(--accent)]"
+      >
+        Make your own card →
+      </Link>
     </main>
   );
 }
